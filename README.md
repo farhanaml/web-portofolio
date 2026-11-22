@@ -1,4 +1,4 @@
-# Web Portfolio — Achmal Farhan Ashidiqy
+# Web Portfolio 
 
 Personal portfolio website built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**.
 

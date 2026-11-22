@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Design Tokens from Stitch */
+  --background: #f7f7f5;
+  --foreground: #222426;
+  --on-background: #222426;
+  --surface: #f7f7f5;
+  --on-surface: #222426;
+  --surface-dim: #d9dadc;
+  --surface-bright: #fbfbf9;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f2ef;
+  --surface-container: #eeeef0;
+  --surface-container-high: #e8e8ea;
+  --surface-container-highest: #e2e2e5;
+  --surface-variant: #e2e2e5;
+  --on-surface-variant: #535662;
+  --inverse-surface: #111315;
+  --inverse-on-surface: #f0f0f3;
+  --outline: #737685;
+  --outline-variant: #e2e4e0;
+
+  /* Primary Brand Blue */
+  --primary: #2d62d5;
+  --primary-container: #2d62d5;
+  --on-primary: #ffffff;
+  --on-primary-container: #e4e9ff;
+  --primary-fixed: #dae1ff;
+  --primary-fixed-dim: #b3c5ff;
+  --on-primary-fixed: #001849;
+  --on-primary-fixed-variant: #003fa3;
+  --inverse-primary: #6d94f5;
+  --surface-tint: #2d62d5;
+
+  /* Secondary (Olive / Sage) */
+  --secondary: #556255;
+  --secondary-container: #d6e3d3;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #3d4a3e;
+  --secondary-fixed: #d9e6d6;
+  --secondary-fixed-dim: #bdcaba;
+  --on-secondary-fixed: #131e14;
+  --on-secondary-fixed-variant: #3e4a3e;
+  --sage: #9daa9b;
+
+  /* Tertiary (Warm Orange / Amber) */
+  --tertiary: #893900;
+  --tertiary-container: #af4b00;
+  --on-tertiary: #ffffff;
+  --on-tertiary-container: #ffe5d9;
+  --tertiary-fixed: #ffdbcb;
+  --tertiary-fixed-dim: #ffb691;
+  --on-tertiary-fixed: #341100;
+  --on-tertiary-fixed-variant: #783100;
+
+  /* Error */
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  --on-error-container: #93000a;
+}
+
+.dark {
+  --background: #111315;
+  --foreground: #f0f1f0;
+  --on-background: #f0f1f0;
+  --surface: #111315;
+  --on-surface: #f0f1f0;
+  --surface-dim: #0c0d0f;
+  --surface-bright: #1f2125;
+  --surface-container-lowest: #111315;
+  --surface-container-low: #16181b;
+  --surface-container: #1a1d21;
+  --surface-container-high: #202328;
+  --surface-container-highest: #26292e;
+  --surface-variant: #26292e;
+  --on-surface-variant: #9daa9b;
+  --inverse-surface: #f7f7f5;
+  --inverse-on-surface: #222426;
+  --outline: #535662;
+  --outline-variant: #26292e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    background-color: #f7f7f5;
+    color: #222426;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  .dark body {
+    background-color: #111315;
+    color: #f0f1f0;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Material Symbols icon helper */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Selection styling matching Stitch brand blue */
+  ::selection {
+    background-color: #2d62d5;
+    color: #ffffff;
+  }
+
+  .dark ::selection {
+    background-color: #6d94f5;
+    color: #111315;
+  }
+
+  /* Custom discreet scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(115, 118, 133, 0.25);
+    border-radius: 9999px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(83, 86, 98, 0.4);
+  }
+
+  /* ─── Smooth color transitions on theme switch ─── */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
+
+  /* Exempt elements that shouldn't have color transitions */
+  img,
+  video,
+  svg,
+  canvas,
+  .no-theme-transition,
+  .no-theme-transition * {
+    transition: none !important;
+  }
+}
+
+/* ─── Scroll Reveal Animations ─── */
+@layer utilities {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delay helpers */
+  .reveal-delay-1 { transition-delay: 80ms; }
+  .reveal-delay-2 { transition-delay: 160ms; }
+  .reveal-delay-3 { transition-delay: 240ms; }
+  .reveal-delay-4 { transition-delay: 320ms; }
+  .reveal-delay-5 { transition-delay: 400ms; }
+  .reveal-delay-6 { transition-delay: 480ms; }
+
+  /* Fade-only variant (no translate) for headings */
+  .reveal-fade-hidden {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-fade-visible {
+    opacity: 1;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-hidden,
+    .reveal-fade-hidden {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* ─── Subtle Dot Pattern Background ─── */
+.dot-pattern {
+  background-image: radial-gradient(
+    circle,
+    rgba(83, 86, 98, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.dark .dot-pattern {
+  background-image: radial-gradient(
+    circle,
+    rgba(157, 170, 155, 0.10) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* ─── Hover Micro-interaction helpers ─── */
+@layer utilities {
+  .card-hover {
+    transition: box-shadow 0.25s ease, transform 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 4px 24px -4px rgba(45, 98, 213, 0.12),
+      0 1px 6px -1px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .dark .card-hover:hover {
+    box-shadow: 0 4px 24px -4px rgba(109, 148, 245, 0.14),
+      0 1px 6px -1px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Social icon hover ring */
+  .icon-btn-hover {
+    transition: color 0.2s ease, border-color 0.2s ease,
+      background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .icon-btn-hover:hover {
+    transform: scale(1.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-hover:hover,
+    .icon-btn-hover:hover {
+      transform: none !important;
+    }
+  }
+
+  /* ─── Aceternity Spotlight Animation ─── */
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.6);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+
+  .animate-spotlight {
+    animation: spotlight 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* ─── Editorial Portrait Blending Mask ─── */
+  .portrait-blend-mask {
+    mask-image: radial-gradient(ellipse 90% 86% at 50% 44%, black 50%, rgba(0, 0, 0, 0.85) 75%, transparent 100%),
+                linear-gradient(to bottom, black 70%, transparent 98%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 86% at 50% 44%, black 50%, rgba(0, 0, 0, 0.85) 75%, transparent 100%),
+                        linear-gradient(to bottom, black 70%, transparent 98%);
+    mask-composite: intersect;
+    -webkit-mask-composite: destination-in;
+  }
+}
