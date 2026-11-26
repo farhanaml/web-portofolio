@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
 import GridPattern from "@/components/ui/GridPattern";
 
 export default function AboutSection() {
@@ -17,7 +17,7 @@ export default function AboutSection() {
 
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
         {/* Section Header */}
-        <ScrollReveal fade threshold={0.1}>
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               01 / IDENTITY
@@ -29,58 +29,58 @@ export default function AboutSection() {
               Rasa ingin tahu mendorong pembelajaran. Pengalaman praktis mendorong pertumbuhan.
             </p>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
-          {/* Left: Narrative & Academic Highlights */}
+          {/* Left: Narrative, Metric Pills & Profile Pass */}
           <div className="lg:col-span-7 space-y-space-md">
-            <ScrollReveal delay={1} threshold={0.1}>
-              <p className="font-body-lg text-xs sm:text-sm text-[#222426] dark:text-[#f0f1f0] leading-relaxed">
-                Di balik setiap deretan angka dan baris kode, selalu ada cerita yang menunggu untuk diterjemahkan menjadi keputusan bermakna. Sebagai lulusan S1 Teknik Informatika Universitas Muhammadiyah Malang, saya menaruh minat mendalam pada dunia Data Analytics, Data Science, dan Machine Learning. Melalui berbagai pengalaman project-based internship dan proyek end-to-end—mulai dari merapikan data mentah, melakukan exploratory data analysis (EDA), feature engineering, hingga membangun dan mengevaluasi model prediktif, saya terbiasa mengubah kerumitan data menjadi insight yang jernih. Dengan bekal Python, SQL, Pandas, dan Scikit-learn, Excel, dan tools lainya, saya siap menjembatani data mentah menuju rekomendasi strategis yang berdampak nyata.
-              </p>
-            </ScrollReveal>
+            <BlurFade inView={true} duration={0.45} delay={0.06} blur="6px" offset={8}>
+              <div className="space-y-space-md">
+                <p className="font-body-lg text-xs sm:text-sm text-[#222426] dark:text-[#f0f1f0] leading-relaxed">
+                  Saya merupakan lulusan S1 Teknik Informatika Universitas Muhammadiyah Malang (September 2022 – November 2026) dengan IPK 3,84/4,00 (144 SKS selesai) dan fokus pada Data Analytics, Data Science, serta Machine Learning. Terbiasa mengerjakan proyek end-to-end mulai dari data cleaning, exploratory data analysis (EDA), feature engineering, hingga pemodelan prediktif dan evaluasi performa menggunakan Python, SQL, Pandas, dan Scikit-learn untuk menghasilkan rekomendasi strategis berbasis data.
+                </p>
 
-            {/* 3 Metric Pills */}
-            <ScrollReveal delay={2} threshold={0.1}>
-              <div className="pt-space-xs grid grid-cols-3 gap-space-sm">
-                <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
-                  <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
-                    DEGREE
-                  </span>
-                  <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
-                    {profile.degreeLabel}
-                  </span>
-                  <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
-                    {profile.degreeGpa}
-                  </span>
-                </div>
-                <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
-                  <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
-                    CREDITS
-                  </span>
-                  <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
-                    {profile.creditsLabel}
-                  </span>
-                  <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
-                    Completed
-                  </span>
-                </div>
-                <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
-                  <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
-                    FOCUS
-                  </span>
-                  <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
-                    Data &amp; AI
-                  </span>
-                  <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
-                    {profile.focusArea}
-                  </span>
+                {/* 3 Metric Pills */}
+                <div className="pt-space-xs grid grid-cols-3 gap-space-sm">
+                  <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
+                    <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
+                      DEGREE
+                    </span>
+                    <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
+                      {profile.degreeLabel}
+                    </span>
+                    <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
+                      {profile.degreeGpa}
+                    </span>
+                  </div>
+                  <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
+                    <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
+                      CREDITS
+                    </span>
+                    <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
+                      {profile.creditsLabel}
+                    </span>
+                    <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
+                      Completed
+                    </span>
+                  </div>
+                  <div className="p-space-sm bg-white dark:bg-[#1a1d21] border border-[#e2e4e0] dark:border-[#26292e] rounded-lg shadow-sm card-hover">
+                    <span className="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-[#535662] dark:text-neutral-400 block mb-1">
+                      FOCUS
+                    </span>
+                    <span className="font-headline-sm text-sm sm:text-base text-[#222426] dark:text-[#f0f1f0] font-semibold block">
+                      Data &amp; AI
+                    </span>
+                    <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400 block mt-0.5">
+                      {profile.focusArea}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </BlurFade>
 
-            {/* Profile Pass Card — Non-misleading academic profile representation */}
-            <ScrollReveal delay={3} threshold={0.1}>
+            {/* Profile Pass Card */}
+            <BlurFade inView={true} duration={0.45} delay={0.12} blur="6px" offset={8}>
               <div className="p-space-md bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm relative overflow-hidden flex flex-col sm:flex-row items-center gap-space-md card-hover">
                 <div className="relative shrink-0">
                   <div className="w-24 h-32 sm:w-28 sm:h-36 rounded-lg overflow-hidden border-2 border-white dark:border-[#26292e] shadow-md relative bg-surface-container">
@@ -119,26 +119,31 @@ export default function AboutSection() {
                   </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </BlurFade>
           </div>
 
           {/* Right: 3 Editorial Highlight Cards */}
-          <div className="lg:col-span-5 space-y-space-sm">
-            {profile.highlights.map((h, i) => (
-              <ScrollReveal key={i} delay={(i + 1) as 1 | 2 | 3} threshold={0.1}>
-                <div className="p-space-md bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm space-y-space-xs hover:border-[#2d62d5]/40 transition-all card-hover">
-                  <div className="flex items-center gap-space-xs text-[#2d62d5] dark:text-[#6d94f5]">
-                    <span className="material-symbols-outlined text-[20px]">{h.icon}</span>
-                    <h3 className="font-headline-sm text-sm sm:text-base uppercase text-[#222426] dark:text-[#f0f1f0] font-bold">
-                      {h.title}
-                    </h3>
+          <div className="lg:col-span-5">
+            <BlurFade inView={true} duration={0.45} delay={0.14} blur="6px" offset={8}>
+              <div className="space-y-space-sm">
+                {profile.highlights.map((h, i) => (
+                  <div
+                    key={i}
+                    className="p-space-md bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm space-y-space-xs hover:border-[#2d62d5]/40 transition-all card-hover"
+                  >
+                    <div className="flex items-center gap-space-xs text-[#2d62d5] dark:text-[#6d94f5]">
+                      <span className="material-symbols-outlined text-[20px]">{h.icon}</span>
+                      <h3 className="font-headline-sm text-sm sm:text-base uppercase text-[#222426] dark:text-[#f0f1f0] font-bold">
+                        {h.title}
+                      </h3>
+                    </div>
+                    <p className="font-body-sm text-xs sm:text-sm text-[#535662] dark:text-neutral-400 leading-relaxed">
+                      {h.description}
+                    </p>
                   </div>
-                  <p className="font-body-sm text-xs sm:text-sm text-[#535662] dark:text-neutral-400 leading-relaxed">
-                    {h.description}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
+                ))}
+              </div>
+            </BlurFade>
           </div>
         </div>
       </div>

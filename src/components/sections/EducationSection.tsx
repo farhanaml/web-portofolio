@@ -2,24 +2,36 @@
 
 import { useState } from "react";
 import { education } from "@/data/education";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
+import Spotlight from "@/components/ui/Spotlight";
+
+const ITEMS_PER_PAGE = 3;
 
 export default function EducationSection() {
-  const [honorPage, setHonorPage] = useState<0 | 1>(0);
+  const [honorPage, setHonorPage] = useState(0);
 
-  // Strict page splitting: Page 0 has items 0, 1, 2; Page 1 has item 3.
-  const currentHonors =
-    honorPage === 0
-      ? education.honorsList.slice(0, 3)
-      : education.honorsList.slice(3, 4);
+  const totalHonors = education.honorsList.length;
+  const totalPages = Math.max(1, Math.ceil(totalHonors / ITEMS_PER_PAGE));
+  const startIndex = honorPage * ITEMS_PER_PAGE;
+  const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalHonors);
+  const currentHonors = education.honorsList.slice(startIndex, endIndex);
 
   return (
     <section
-      className="w-full py-space-xl lg:py-space-2xl bg-surface-container-low/60 dark:bg-[#16181b] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors"
+      className="relative w-full py-space-xl lg:py-space-2xl bg-surface-container-low/60 dark:bg-[#16181b] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors overflow-hidden dot-pattern"
       id="education"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        <ScrollReveal fade threshold={0.1}>
+      {/* Expertise/Hero-matching Aceternity UI Spotlight for dark mode */}
+      <Spotlight
+        className="-top-40 right-0 md:right-32 md:-top-20 hidden dark:block"
+        fill="#6d94f5"
+      />
+
+      {/* Seamless gradient overlay fading dot pattern into page background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f1f2ef]/80 dark:to-[#16181b] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               06 / ACADEMIA
@@ -28,12 +40,12 @@ export default function EducationSection() {
               EDUCATION &amp; ACHIEVEMENTS
             </h2>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
           {/* Main Degree Card */}
           <div className="lg:col-span-8">
-            <ScrollReveal delay={1} threshold={0.1}>
+            <BlurFade inView={true} duration={0.45} delay={0.06} blur="6px" offset={8}>
               <div className="p-space-lg sm:p-space-xl bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm space-y-space-md card-hover">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
                   <div>
@@ -98,12 +110,12 @@ export default function EducationSection() {
                   </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </BlurFade>
           </div>
 
           {/* Honors & Awards Carousel Column (Max 3 items, 2-page pagination) */}
           <div className="lg:col-span-4">
-            <ScrollReveal delay={2} threshold={0.1}>
+            <BlurFade inView={true} duration={0.45} delay={0.12} blur="6px" offset={8}>
               <div className="p-space-lg bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm flex flex-col justify-between card-hover min-h-[380px]">
                 <div>
                   <div className="flex items-center justify-between mb-space-sm">
@@ -119,7 +131,7 @@ export default function EducationSection() {
                       <button
                         aria-label="Previous Honors Page"
                         disabled={honorPage === 0}
-                        onClick={() => setHonorPage(0)}
+                        onClick={() => setHonorPage((p) => Math.max(0, p - 1))}
                         className={`w-7 h-7 flex items-center justify-center rounded border border-[#e2e4e0] dark:border-[#26292e] transition-all active:scale-95 ${
                           honorPage === 0
                             ? "opacity-40 cursor-not-allowed bg-[#f7f7f5] dark:bg-[#202328]"
@@ -130,10 +142,10 @@ export default function EducationSection() {
                       </button>
                       <button
                         aria-label="Next Honors Page"
-                        disabled={honorPage === 1}
-                        onClick={() => setHonorPage(1)}
+                        disabled={honorPage >= totalPages - 1}
+                        onClick={() => setHonorPage((p) => Math.min(totalPages - 1, p + 1))}
                         className={`w-7 h-7 flex items-center justify-center rounded border border-[#e2e4e0] dark:border-[#26292e] transition-all active:scale-95 ${
-                          honorPage === 1
+                          honorPage >= totalPages - 1
                             ? "opacity-40 cursor-not-allowed bg-[#f7f7f5] dark:bg-[#202328]"
                             : "cursor-pointer bg-white dark:bg-[#1a1d21] shadow-sm text-on-surface dark:text-[#f0f1f0] hover:text-[#2d62d5] dark:hover:text-[#6d94f5]"
                         }`}
@@ -170,31 +182,27 @@ export default function EducationSection() {
                 {/* Pagination status & dots */}
                 <div className="flex items-center justify-between pt-space-xs mt-space-sm border-t border-[#e2e4e0] dark:border-[#26292e]">
                   <span className="font-label text-[11px] text-[#535662] dark:text-neutral-400">
-                    {honorPage === 0 ? "Showing 1–3 of 4 Honors" : "Showing 4 of 4 Honors"}
+                    {startIndex + 1 === endIndex
+                      ? `Showing ${startIndex + 1} of ${totalHonors} Honors`
+                      : `Showing ${startIndex + 1}–${endIndex} of ${totalHonors} Honors`}
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => setHonorPage(0)}
-                      aria-label="View Page 1 Honors"
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        honorPage === 0
-                          ? "w-5 bg-[#2d62d5] dark:bg-[#6d94f5]"
-                          : "w-1.5 bg-[#e2e4e0] dark:bg-[#26292e] hover:bg-[#9daa9b]"
-                      }`}
-                    />
-                    <button
-                      onClick={() => setHonorPage(1)}
-                      aria-label="View Page 2 Honors"
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        honorPage === 1
-                          ? "w-5 bg-[#2d62d5] dark:bg-[#6d94f5]"
-                          : "w-1.5 bg-[#e2e4e0] dark:bg-[#26292e] hover:bg-[#9daa9b]"
-                      }`}
-                    />
+                    {Array.from({ length: totalPages }).map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setHonorPage(idx)}
+                        aria-label={`View Page ${idx + 1} Honors`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          honorPage === idx
+                            ? "w-5 bg-[#2d62d5] dark:bg-[#6d94f5]"
+                            : "w-1.5 bg-[#e2e4e0] dark:bg-[#26292e] hover:bg-[#9daa9b]"
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </BlurFade>
           </div>
         </div>
       </div>

@@ -33,7 +33,7 @@ export const research: ResearchItem[] = [
       "Mengumpulkan dan mengolah 6.206 ulasan Google Maps pariwisata Pulau Jawa (2021–2025) menggunakan Spatial Grid Scanning dan Majority Voting hingga menghasilkan 4.783 final tourism reviews (dataset akhir siap eksperimen) dengan penanganan class imbalance (IR 6,47). Mengembangkan 12 skenario eksperimen berbasis TF-IDF + Logistic Regression dan IndoBERTweet dengan variasi strategi fine-tuning, dropout, serta perlakuan representasi emoji.",
     authors: ["Achmal Farhan Ashidiqy"],
     year: 2026,
-    url: "#",
+    url: "https://github.com/farhanaml/Analisis-Sentimen-Ulasan-Pariwisata-Pulau-Jawa-Menggunakan-IndoBERTweet",
     linkText: "Undergraduate Thesis",
     statusLabel: "Grade A / Skripsi",
     tags: ["IndoBERTweet", "Emoji Representation", "Transfer Learning", "Text Mining", "Python"],

@@ -180,49 +180,6 @@
   }
 }
 
-/* ─── Scroll Reveal Animations ─── */
-@layer utilities {
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Stagger delay helpers */
-  .reveal-delay-1 { transition-delay: 80ms; }
-  .reveal-delay-2 { transition-delay: 160ms; }
-  .reveal-delay-3 { transition-delay: 240ms; }
-  .reveal-delay-4 { transition-delay: 320ms; }
-  .reveal-delay-5 { transition-delay: 400ms; }
-  .reveal-delay-6 { transition-delay: 480ms; }
-
-  /* Fade-only variant (no translate) for headings */
-  .reveal-fade-hidden {
-    opacity: 0;
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal-fade-visible {
-    opacity: 1;
-  }
-
-  /* Respect prefers-reduced-motion */
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-hidden,
-    .reveal-fade-hidden {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
-  }
-}
-
 /* ─── Subtle Dot Pattern Background ─── */
 .dot-pattern {
   background-image: radial-gradient(
@@ -302,4 +259,8 @@
     mask-composite: intersect;
     -webkit-mask-composite: destination-in;
   }
+}
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }

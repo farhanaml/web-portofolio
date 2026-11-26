@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { profile } from "@/data/profile";
 import { CV_PATH } from "@/lib/constants";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
+import GridPattern from "@/components/ui/GridPattern";
 import SocialConnect from "@/components/ui/SocialConnect";
 
 export default function ContactSection() {
@@ -98,14 +99,21 @@ export default function ContactSection() {
 
   return (
     <section
-      className="w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors"
+      className="relative w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors overflow-hidden"
       id="contact"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+      {/* About-matching Magic UI GridPattern */}
+      <GridPattern
+        width={32}
+        height={32}
+        className="absolute inset-0 stroke-[#535662]/10 dark:stroke-neutral-700/20 [mask-image:radial-gradient(ellipse_at_center,white_30%,transparent_75%)] pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
           {/* Contact Left Column */}
           <div className="lg:col-span-5 space-y-space-md">
-            <ScrollReveal fade threshold={0.08}>
+            <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
               <div className="space-y-space-xs">
                 <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
                   GET IN TOUCH
@@ -117,9 +125,9 @@ export default function ContactSection() {
                   Memiliki peluang kerja sama, project data science, atau tawaran profesional? Mari berdiskusi.
                 </p>
               </div>
-            </ScrollReveal>
+            </BlurFade>
 
-            <ScrollReveal delay={1} threshold={0.08}>
+            <BlurFade inView={true} duration={0.45} delay={0.06} blur="6px" offset={8}>
               <div className="p-space-lg bg-white dark:bg-[#1a1d21] rounded-xl border border-[#e2e4e0] dark:border-[#26292e] space-y-space-md shadow-sm card-hover">
                 {/* Direct Email */}
                 <div className="flex items-start gap-space-sm">
@@ -172,10 +180,10 @@ export default function ContactSection() {
                   </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </BlurFade>
 
             {/* Download CV CTA */}
-            <ScrollReveal delay={2} threshold={0.08}>
+            <BlurFade inView={true} duration={0.45} delay={0.12} blur="6px" offset={8}>
               <a
                 className="inline-flex items-center justify-center gap-space-xs w-full py-2.5 rounded-lg bg-white dark:bg-[#1a1d21] hover:bg-neutral-100 dark:hover:bg-[#22252a] active:scale-[0.98] border border-[#e2e4e0] dark:border-[#26292e] text-[#222426] dark:text-[#f0f1f0] font-label text-xs uppercase tracking-wider transition-all shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2d62d5]"
                 href={CV_PATH}
@@ -184,12 +192,12 @@ export default function ContactSection() {
                 <span className="material-symbols-outlined text-[16px]">download</span>
                 <span>DOWNLOAD MY CV</span>
               </a>
-            </ScrollReveal>
+            </BlurFade>
           </div>
 
           {/* Contact Right Column (Web3Forms Real Email Delivery) */}
           <div className="lg:col-span-7">
-            <ScrollReveal delay={1} threshold={0.08}>
+            <BlurFade inView={true} duration={0.45} delay={0.08} blur="6px" offset={8}>
               <div className="bg-white dark:bg-[#1a1d21] p-space-lg sm:p-space-xl rounded-xl border border-[#e2e4e0] dark:border-[#26292e] shadow-sm card-hover">
                 <form className="space-y-space-md" id="contact-form" onSubmit={handleSubmit}>
                   {/* Honeypot for spam protection */}
@@ -333,7 +341,7 @@ export default function ContactSection() {
                   </button>
                 </form>
               </div>
-            </ScrollReveal>
+            </BlurFade>
           </div>
         </div>
       </div>

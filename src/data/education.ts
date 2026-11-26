@@ -10,9 +10,9 @@ export const education: EducationItem = {
   endYear: 2026,
   gpa: "3.84 / 4.00",
   credits: "144 SKS Completed",
-  honors: "Very Satisfactory (IPK 3.84 / 4.00)",
+  honors: "Very Satisfactory",
   description:
-    "Fokus studi mendalam pada Data Analytics, Data Science, dan Machine Learning. Menyelesaikan 144 SKS dengan IPK 3,84/4,00, aktif dalam riset pemodelan NLP bahasa Indonesia (IndoBERT/IndoBERTweet), serta meraih nilai A pada seluruh praktikum laboratorium komputasi.",
+    "Fokus studi mendalam pada Data Analytics, Data Science, dan Machine Learning. Menyelesaikan 144 SKS dengan IPK 3,84/4,00, aktif dalam riset pemodelan NLP bahasa Indonesia (IndoBERT/IndoBERTweet).",
   coursework: [
     "Analis Data (Data Analytics)",
     "Sistem Basis Data (Database Systems)",
@@ -20,10 +20,10 @@ export const education: EducationItem = {
     "Machine Learning",
     "Deep Learning",
     "Algoritma dan Struktur Data",
-    "Rekayasa Perangkat Lunak",
+    "Content-Based Image Retrieval",
     "Pemrograman Web",
-    "Pemrograman Mobile",
-    "Jaringan Komputer",
+    "Information Retrieval",
+    "Natural Language Processing",
   ],
   honorsList: [
     {
@@ -44,14 +44,22 @@ export const education: EducationItem = {
     },
     {
       id: "honor-3",
-      title: "Grade A — Machine Learning & Database Practice",
+      title: "Grade A — Machine Learning Practice",
       category: "INFORMATICS LABORATORY UMM",
-      date: "2025 – 2026",
+      date: "Feb 2026",
       description:
-        "Meraih nilai akhir A pada Praktikum Machine Learning (Feb 2026) dan Praktikum Basis Data (Des 2025) di Laboratorium Informatika UMM.",
+        "Meraih nilai akhir A pada Praktikum Machine Learning di Laboratorium Informatika UMM.",
     },
     {
       id: "honor-4",
+      title: "Grade A — Database Practice",
+      category: "INFORMATICS LABORATORY UMM",
+      date: "Des 2025",
+      description:
+        "Meraih nilai akhir A pada Praktikum Basis Data di Laboratorium Informatika UMM",
+    },
+    {
+      id: "honor-5",
       title: "Cumlaude (GPA 3.92) — FLSP",
       category: "LANGUAGE CENTER UMM",
       date: "May 2024",

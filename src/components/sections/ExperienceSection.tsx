@@ -1,5 +1,5 @@
 import { experience } from "@/data/experience";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
 import GridPattern from "@/components/ui/GridPattern";
 
 export default function ExperienceSection() {
@@ -17,7 +17,7 @@ export default function ExperienceSection() {
 
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
         {/* Section Header */}
-        <ScrollReveal fade threshold={0.1}>
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               03 / CAREER
@@ -26,17 +26,24 @@ export default function ExperienceSection() {
               EXPERIENCE &amp; JOURNEY
             </h2>
             <p className="font-body-md text-xs sm:text-sm text-[#535662] dark:text-neutral-400">
-              Hands-on experience in public healthcare systems, intensive data science apprenticeships, and university administration.
+              Pengalaman langsung dalam layanan kesehatan publik, program magang berbasis proyek di bidang data science, serta administrasi dan pelayanan akademik di lingkungan universitas.
             </p>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         {/* Vertical Timeline Experience Cards */}
         <div className="space-y-space-lg relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:-translate-x-1/2 before:h-full before:w-px before:bg-[#e2e4e0] dark:before:bg-[#26292e]">
           {experience.map((item, index) => {
             const isEven = index % 2 === 0;
             return (
-              <ScrollReveal key={item.id} delay={(index % 3 + 1) as 1 | 2 | 3} threshold={0.08}>
+              <BlurFade
+                key={item.id}
+                inView={true}
+                duration={0.45}
+                delay={0.05 * ((index % 3) + 1)}
+                blur="6px"
+                offset={8}
+              >
                 <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
                   {/* Text Content Column */}
                   <div
@@ -121,7 +128,7 @@ export default function ExperienceSection() {
                     )}
                   </div>
                 </div>
-              </ScrollReveal>
+              </BlurFade>
             );
           })}
         </div>

@@ -22,7 +22,7 @@ export const activities: ActivityItem[] = [
     locationTag: "BLITAR • 2025",
     description:
       "Mendukung layanan administrasi jemput bola dan edukasi aplikasi digital Mobile JKN bersama tim BPJS Kesehatan di Polres Blitar, puskesmas, dan instansi masyarakat.",
-    imageUrl: "/images/activities/activity-2.webp",
+    imageUrl: "/images/activities/activity-2.jpeg",
     imageAlt: "University informatics computer lab with students working on machine learning code.",
   },
   {
@@ -34,7 +34,7 @@ export const activities: ActivityItem[] = [
     locationTag: "UMM • 2024 – 2026",
     description:
       "Terlibat aktif dalam pembelajaran praktikum komputasi di Laboratorium Informatika UMM, mencakup modul basis data, algoritma struktur data, dan machine learning.",
-    imageUrl: "/images/activities/activity-3.webp",
+    imageUrl: "/images/activities/activity-3.jpeg",
     imageAlt: "Conference hall with keynote speaker presenting machine learning topics to attendees.",
   },
 ];
@@ -64,6 +64,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
       "Matplotlib & Seaborn",
       "Looker Studio",
       "Microsoft Excel",
+      "Power BI",
     ],
   },
   {
@@ -72,7 +73,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "MACHINE LEARNING & AI",
     icon: "psychology",
     description:
-      "Supervised ML classification, transformer fine-tuning, neural networks, and aspect-based NLP modeling.",
+      "Supervised machine learning classification, transformer fine-tuning, neural networks, and aspect-based natural language processing.",
     skills: [
       "Scikit-learn",
       "XGBoost",
@@ -90,7 +91,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "TOOLS & PROFESSIONAL SKILLS",
     icon: "build",
     description:
-      "Developer tooling, version control, analytical problem-solving, and cross-functional collaboration.",
+      "Developer tools, version control, analytical problem-solving, and cross-functional collaboration.",
     skills: [
       "Git & GitHub",
       "Google Colab",

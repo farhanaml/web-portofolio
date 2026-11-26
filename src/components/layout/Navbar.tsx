@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import ThemeToggle from "@/components/ui/ThemeToggle";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { NAV_LINKS, CV_PATH } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,13 @@ const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
   const activeSection = useActiveSection(SECTION_IDS, "home");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close mobile menu on resize to desktop breakpoint
   useEffect(() => {
@@ -66,10 +73,20 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Controls: Theme Toggle, CV Button & Mobile Menu */}
+        {/* Controls: Magic UI Animated Theme Toggler (circle), CV Button & Mobile Menu */}
         <div className="flex items-center gap-space-sm">
-          {/* Theme Toggle matching Stitch */}
-          <ThemeToggle />
+          <AnimatedThemeToggler
+            variant="circle"
+            theme={mounted ? resolvedTheme : "light"}
+            onThemeChange={(next) => setTheme(next)}
+            id="theme-toggle"
+            aria-label={
+              mounted && resolvedTheme === "dark"
+                ? "Switch to light theme"
+                : "Switch to dark theme"
+            }
+            className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e2e4e0] dark:border-[#26292e] bg-white dark:bg-[#1a1d21] text-on-surface-variant dark:text-neutral-300 hover:text-primary dark:hover:text-[#6d94f5] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2d62d5] [&_svg]:w-[18px] [&_svg]:h-[18px]"
+          />
 
           {/* Download CV button matching Stitch */}
           <a

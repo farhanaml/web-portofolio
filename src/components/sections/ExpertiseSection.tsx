@@ -1,5 +1,5 @@
 import { expertiseCategories } from "@/data/activities";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
 import CardSpotlight from "@/components/ui/CardSpotlight";
 import Spotlight from "@/components/ui/Spotlight";
 
@@ -20,7 +20,7 @@ export default function ExpertiseSection() {
 
       <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
         {/* Section Header */}
-        <ScrollReveal fade threshold={0.1}>
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               02 / COMPETENCIES
@@ -29,15 +29,22 @@ export default function ExpertiseSection() {
               TECHNICAL EXPERTISE
             </h2>
             <p className="font-body-md text-xs sm:text-sm text-[#535662] dark:text-neutral-400">
-              Curated toolkit spanning modern machine learning, distributed data, and scalable engineering.
+              Rangkaian keahlian yang mencakup analisis data, machine learning, pengelolaan basis data, dan pengembangan solusi berbasis teknologi.
             </p>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         {/* 2x2 Grid of Category Cards with CardSpotlight */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
           {expertiseCategories.map((cat, idx) => (
-            <ScrollReveal key={cat.id} delay={(idx + 1) as 1 | 2 | 3 | 4} threshold={0.1}>
+            <BlurFade
+              key={cat.id}
+              inView={true}
+              duration={0.45}
+              delay={0.05 * (idx + 1)}
+              blur="6px"
+              offset={8}
+            >
               <CardSpotlight className="p-space-lg sm:p-space-xl card-hover flex flex-col justify-between h-full shadow-sm hover:shadow-md">
                 <div>
                   <div className="flex items-center justify-between mb-space-sm">
@@ -70,7 +77,7 @@ export default function ExpertiseSection() {
                   ))}
                 </div>
               </CardSpotlight>
-            </ScrollReveal>
+            </BlurFade>
           ))}
         </div>
       </div>

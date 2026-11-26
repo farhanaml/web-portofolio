@@ -122,6 +122,7 @@ export type CredentialCategory =
   | "TRAINING & BOOTCAMP"
   | "PROJECT COMPLETION"
   | "ACADEMIC ACHIEVEMENT"
+  | "LANGUAGE PROFICIENCY"
   | "RESEARCH PUBLICATION";
 
 export interface CertificationItem {

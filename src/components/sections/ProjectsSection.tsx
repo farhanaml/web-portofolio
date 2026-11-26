@@ -1,16 +1,24 @@
 import { projects } from "@/data/projects";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
 import CardSpotlight from "@/components/ui/CardSpotlight";
+import GridPattern from "@/components/ui/GridPattern";
 
 export default function ProjectsSection() {
   return (
     <section
-      className="w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors"
+      className="relative w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors overflow-hidden"
       id="projects"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
+      {/* About-matching Magic UI GridPattern */}
+      <GridPattern
+        width={32}
+        height={32}
+        className="absolute inset-0 stroke-[#535662]/10 dark:stroke-neutral-700/20 [mask-image:radial-gradient(ellipse_at_center,white_30%,transparent_75%)] pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
         {/* Section Header */}
-        <ScrollReveal fade threshold={0.1}>
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               05 / PORTFOLIO
@@ -19,15 +27,22 @@ export default function ProjectsSection() {
               SELECTED WORK
             </h2>
             <p className="font-body-md text-xs sm:text-sm text-[#535662] dark:text-neutral-400">
-              Turning ideas and data into practical solutions.
+              Mengolah ide dan data menjadi solusi yang aplikatif dan bernilai.
             </p>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         {/* 3-Column Projects Grid with Aceternity CardSpotlight */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
           {projects.map((p, idx) => (
-            <ScrollReveal key={p.id} delay={(idx + 1) as 1 | 2 | 3} threshold={0.1}>
+            <BlurFade
+              key={p.id}
+              inView={true}
+              duration={0.45}
+              delay={0.05 * (idx + 1)}
+              blur="6px"
+              offset={8}
+            >
               <CardSpotlight className="card-hover flex flex-col justify-between group h-full shadow-sm hover:shadow-md">
                 <div>
                   {/* Thumbnail */}
@@ -127,7 +142,7 @@ export default function ProjectsSection() {
                   </div>
                 </div>
               </CardSpotlight>
-            </ScrollReveal>
+            </BlurFade>
           ))}
         </div>
       </div>

@@ -13,7 +13,7 @@ export const experience: ExperienceItem[] = [
     description:
       "Menjadi kontak pertama bagi mahasiswa dan pengunjung dalam menangani pertanyaan, keluhan, serta kebutuhan layanan administrasi akademik. Mengelola komunikasi melalui chat dan email, memproses legalisasi dokumen serta pengambilan ijazah, dan melakukan input serta pemeriksaan data operasional layanan akademik.",
     tags: ["Academic Administration", "Customer Service", "Data Management", "Front Office"],
-    imageUrl: "/images/experience-1.webp",
+    imageUrl: "/images/experience-1.jpeg",
     imageAlt: "Higher Education Administration",
     imageBadge: "Academic Administration",
   },
@@ -29,7 +29,7 @@ export const experience: ExperienceItem[] = [
     description:
       "Mempelajari penerapan Data Science dalam analisis risiko kredit. Mengolah dan mengintegrasikan 7 tabel dataset Home Credit (pengajuan kredit & riwayat transaksi) melalui data cleaning, handling missing values, agregasi, dan feature engineering. Mengembangkan serta membandingkan model klasifikasi XGBoost dan Logistic Regression dengan 5-Fold Stratified Cross-Validation, menghasilkan ROC-AUC 0,7857 Out-of-Fold.",
     tags: ["Python", "Pandas", "Feature Engineering", "XGBoost", "Logistic Regression", "Cross-Validation"],
-    imageUrl: "/images/experience-2.webp",
+    imageUrl: "/images/experience-2.png",
     imageAlt: "Credit Risk Modeling & Data Science",
     imageBadge: "Credit Risk & ML",
   },
@@ -45,7 +45,7 @@ export const experience: ExperienceItem[] = [
     description:
       "Mengikuti program pembelajaran berbasis proyek untuk memahami penerapan Data Science dalam penyelesaian permasalahan bisnis. Mempelajari Big Data Fundamentals, Data Analytics, SQL Querying, dan Python untuk pengolahan data, serta mempraktikkan tahapan pengembangan Machine Learning dari EDA hingga evaluasi model dan penyusunan insight bisnis.",
     tags: ["Big Data Fundamentals", "SQL Querying", "Data Analytics", "Python", "EDA", "Machine Learning"],
-    imageUrl: "/images/experience-3.webp",
+    imageUrl: "/images/experience-3.png",
     imageAlt: "Data Science & Big Data Analytics",
     imageBadge: "Big Data & ML",
   },
@@ -61,7 +61,7 @@ export const experience: ExperienceItem[] = [
     description:
       "Memberikan pelayanan langsung kepada peserta dalam penanganan keluhan, pendaftaran, dan perubahan data kepesertaan. Mendampingi peserta dalam aktivasi dan penggunaan aplikasi digital Mobile JKN, melakukan input dan pembaruan data secara teliti, serta berpartisipasi dalam kegiatan BPJS Keliling di Polres Blitar, puskesmas, dan instansi masyarakat.",
     tags: ["Public Service", "Mobile JKN", "Data Verification", "BPJS Keliling", "Administrative Accuracy"],
-    imageUrl: "/images/experience-4.webp",
+    imageUrl: "/images/experience-4.jpeg",
     imageAlt: "Public Healthcare Service Administration",
     imageBadge: "Public Service & Digital Adoption",
   },

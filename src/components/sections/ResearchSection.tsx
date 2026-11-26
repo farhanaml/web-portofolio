@@ -1,15 +1,25 @@
 import { research } from "@/data/research";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { BlurFade } from "@/components/ui/blur-fade";
 import CardSpotlight from "@/components/ui/CardSpotlight";
+import Spotlight from "@/components/ui/Spotlight";
 
 export default function ResearchSection() {
   return (
     <section
-      className="w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors"
+      className="relative w-full py-space-xl lg:py-space-2xl bg-[#f7f7f5] dark:bg-[#111315] border-t border-[#e2e4e0] dark:border-[#26292e] transition-colors overflow-hidden dot-pattern"
       id="research"
     >
-      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin">
-        <ScrollReveal fade threshold={0.1}>
+      {/* Expertise/Hero-matching Aceternity UI Spotlight for dark mode */}
+      <Spotlight
+        className="-top-40 left-0 md:left-40 md:-top-20 hidden dark:block"
+        fill="#6d94f5"
+      />
+
+      {/* Seamless gradient overlay fading dot pattern into page background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f7f7f5] dark:to-[#111315] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-margin-mobile lg:px-margin relative z-10">
+        <BlurFade inView={true} duration={0.45} blur="6px" offset={8}>
           <div className="space-y-space-xs mb-space-lg">
             <span className="font-label text-[11px] sm:text-xs uppercase tracking-widest text-[#2d62d5] dark:text-[#6d94f5] font-semibold">
               04 / PUBLICATIONS &amp; THESIS
@@ -21,11 +31,18 @@ export default function ResearchSection() {
               Kontribusi riset akademik di bidang Natural Language Processing dan Analisis Sentimen Bahasa Indonesia.
             </p>
           </div>
-        </ScrollReveal>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
           {research.map((item, idx) => (
-            <ScrollReveal key={item.id} delay={(idx + 1) as 1 | 2} threshold={0.1}>
+            <BlurFade
+              key={item.id}
+              inView={true}
+              duration={0.45}
+              delay={0.06 * (idx + 1)}
+              blur="6px"
+              offset={8}
+            >
               <CardSpotlight className="p-space-lg sm:p-space-xl card-hover flex flex-col justify-between h-full shadow-sm hover:shadow-md">
                 <div className="space-y-space-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -96,7 +113,7 @@ export default function ResearchSection() {
                   </span>
                 </div>
               </CardSpotlight>
-            </ScrollReveal>
+            </BlurFade>
           ))}
         </div>
       </div>
