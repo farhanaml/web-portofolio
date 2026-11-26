@@ -14,7 +14,7 @@ export const profile: Profile = {
   avatarUrl: "/images/aku yudis.jpeg",
   passPhotoUrl: "/images/profile-pass.webp",
   degreeLabel: "S1 Informatics",
-  // degreeGpa: "GPA 3.84 / 4.00",
+  degreeGpa: "",
   university: "Universitas Muhammadiyah Malang",
   creditsLabel: "144 SKS",
   focusArea: "Data & ML",
