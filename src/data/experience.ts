@@ -11,7 +11,7 @@ export const experience: ExperienceItem[] = [
     startDate: "2026-04",
     endDate: "2026-09",
     description:
-      "Menjadi kontak pertama bagi mahasiswa dan pengunjung dalam menangani pertanyaan, keluhan, serta kebutuhan layanan administrasi akademik. Mengelola komunikasi melalui chat dan email, memproses legalisasi dokumen serta pengambilan ijazah, dan melakukan input serta pemeriksaan data operasional layanan akademik.",
+      "Menjadi kontak pertama bagi mahasiswa dan pengunjung dalam menangani pertanyaan, keluhan, serta kebutuhan layanan administrasi akademik. Mengelola komunikasi melalui chat call center, email, dan secara langsung, memproses legalisasi dokumen serta pengambilan ijazah, dan melakukan input serta pemeriksaan data operasional layanan akademik.",
     tags: ["Academic Administration", "Customer Service", "Data Management", "Front Office"],
     imageUrl: "/images/experience-1.jpeg",
     imageAlt: "Higher Education Administration",

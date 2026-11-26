@@ -31,7 +31,7 @@ export const activities: ActivityItem[] = [
     organization: "Laboratorium Informatika UMM",
     category: "ACADEMIC & LAB",
     period: "2024 – 2026",
-    locationTag: "UMM • 2024 – 2026",
+    locationTag: "UMM • 2022 – 2026",
     description:
       "Terlibat aktif dalam pembelajaran praktikum komputasi di Laboratorium Informatika UMM, mencakup modul basis data, algoritma struktur data, dan machine learning.",
     imageUrl: "/images/activities/activity-3.jpeg",
@@ -46,7 +46,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "PROGRAMMING & DATABASES",
     icon: "terminal",
     description:
-      "Core programming languages, relational schemas, distributed databases, and structured querying.",
+      "Bahasa pemrograman inti, skema relasional, basis data terdistribusi, dan kueri terstruktur.",
     skills: ["Python", "SQL (PostgreSQL / MySQL)", "Google BigQuery", "C++", "HTML5 & CSS3"],
   },
   {
@@ -55,7 +55,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "DATA SCIENCE & ANALYTICS",
     icon: "analytics",
     description:
-      "Exploratory data analysis, data wrangling pipelines, interactive BI dashboards, and feature engineering.",
+      "Analisis data eksploratif, pipeline pemrosesan data (data wrangling), dasbor BI interaktif, dan rekayasa fitur (feature engineering).",
     skills: [
       "Pandas & NumPy",
       "Exploratory Data Analysis (EDA)",
@@ -73,7 +73,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "MACHINE LEARNING & AI",
     icon: "psychology",
     description:
-      "Supervised machine learning classification, transformer fine-tuning, neural networks, and aspect-based natural language processing.",
+      "Klasifikasi supervised machine learning, fine-tuning transformer, jaringan saraf tiruan, dan pemrosesan bahasa alami (NLP) berbasis aspek.",
     skills: [
       "Scikit-learn",
       "XGBoost",
@@ -91,7 +91,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     title: "TOOLS & PROFESSIONAL SKILLS",
     icon: "build",
     description:
-      "Developer tools, version control, analytical problem-solving, and cross-functional collaboration.",
+      "Alat pengembang (developer tools), kontrol versi, pemecahan masalah analitis, dan kolaborasi lintas fungsi.",
     skills: [
       "Git & GitHub",
       "Google Colab",
