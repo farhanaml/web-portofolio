@@ -6,8 +6,8 @@ export const activities: ActivityItem[] = [
     title: "Data Science Club (DSC) — Universitas Muhammadiyah Malang",
     organization: "Universitas Muhammadiyah Malang",
     category: "COMMUNITY",
-    period: "2023",
-    locationTag: "UMM • 2023",
+    period: "2025",
+    locationTag: "UMM • 2025",
     description:
       "Berpartisipasi aktif dalam komunitas Data Science, diskusi knowledge sharing seputar Machine Learning, analisis data, serta workshop studi kasus kolaboratif.",
     imageUrl: "/images/activities/activity-1.png",
