@@ -10,7 +10,7 @@ export const activities: ActivityItem[] = [
     locationTag: "UMM • 2023",
     description:
       "Berpartisipasi aktif dalam komunitas Data Science, diskusi knowledge sharing seputar Machine Learning, analisis data, serta workshop studi kasus kolaboratif.",
-    imageUrl: "/images/activities/activity-1.webp",
+    imageUrl: "/images/activities/activity-1.png",
     imageAlt: "Achmal Farhan Ashidiqy leading a Python workshop for student developers in a university computer lab.",
   },
   {
